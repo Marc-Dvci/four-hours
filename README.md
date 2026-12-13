@@ -24,11 +24,11 @@ three questions: which evidence supported the decision, who made it, and when?
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | [`manifest.yml`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.0/manifest.yml) (issue panel, global page, two admin pages, KVS custom entity, Teamwork Graph connector), [`src/index.ts`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.0/src/index.ts) resolvers, [`src/forge/`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.0/src/forge) (access, Confluence, graph, storage), [live run](#run-live) |
-| Design | [See it work](#see-it-work), [the incident desk](https://github.com/Marc-Dvci/four-hours/blob/v1.0.0/src/frontend/main.tsx) |
+| Technological implementation | [`manifest.yml`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/manifest.yml) (issue panel, global page, two admin pages, KVS custom entity, Teamwork Graph connector), [`src/index.ts`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/index.ts) resolvers, [`src/forge/`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/forge) (access, Confluence, graph, storage), [live run](#run-live) |
+| Design | [See it work](#see-it-work), [the incident desk](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/frontend/main.tsx) |
 | Potential impact | [The problem](#the-problem): the T2 outage of 27 February 2025 and 3,383 major ICT incidents reported in 2025 |
 | Innovation | [How it works](#how-it-works): unknowns kept visible, signed evidence versions, cross-service six-month recurrence, critical-service evidence from Teamwork Graph |
-| Presentation | [Evidence](#evidence), [claims](#claims), [rule sources](https://github.com/Marc-Dvci/four-hours/blob/v1.0.0/docs/SOURCES.md) |
+| Presentation | [Evidence](#evidence), [claims](#claims), [rule sources](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/docs/SOURCES.md) |
 
 ## See it work
 
@@ -39,8 +39,8 @@ You need a Jira Service Management space created from the IT service management 
 1. Install with the [installation link](https://developer.atlassian.com/console/install/85a587af-acc6-454e-be6c-dabfb8d0eb66?signature=AYABeK4uKGS%2FbX9QkzTiDJiU2cYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB8LWZAhiaPTac7g8FRIuYLwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDA%2BHFVjt7tgKXtBXdwIBEIA7c7aIwMQnOLf7NxdEZLV8UBbfEkE4inFdgDTtgfvFw6x3lFgg%2B3MB1Yp1hNjQB8wyZCr%2BAZ4an5OGPkgAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFsBbXC6iYHvJFHdb%2F5oH%2FuAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMmLL6AuBEWBuXeTGWAgEQgDv0ZFgqAoX8ui6fxdu%2BgHgoxG%2FraAFVlCvXOgBSqnA5c2Yc%2F8%2BOs%2FtZp1oMeukg1BzaJlCZtcH7ps%2FeqwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEATzfL5izvFttq61wiDDEC80AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwTwKviBDE6gvt6iGUCARCAO8%2FNE3QrkwPk8OZTywFeqtpfQriJLARZuX3FBNEwx%2FzlIPEVNNsuoI1elOmwiL%2F%2B6CqB5M7MMxnmtIsbAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPLGgWe%2F%2FMWjWioNgmKNj9P%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLFXeDeQo5X%2B%2FxT1P%2FFc%2Fj2ydQYlsheSmU5EREUlS3fbOCIoedD2211gXvbE%2Bqwn%2B57eRpNxScdCThtL3iR9C6AzqM%3D&product=jira&product=confluence). Open **Apps > Four Hours** and click **Set up the incident
    desk**. Under **Load the demo bank**, choose the service space and click **Load demo bank**. Five incidents
    arrive as JSM requests ("Report a system problem").
-2. Open **Urgent payments are not reaching settlement** in the queue, then **Four Hours** from the work item's
-   apps button. The panel sits beside the JSM SLAs: critical services affected and three materiality groups met.
+2. Open **Urgent payments are not reaching settlement** in the queue. The **Four Hours** panel is open on it, as on
+   every demo incident, beside the JSM SLAs: critical services affected and three materiality groups met.
 3. In the desk, select **Card authorisations failing intermittently**. The client count was never recorded and
    it can change the result, so the verdict is INCOMPLETE and the desk asks for the missing evidence.
 4. Connect the connector in admin.atlassian.com (**Connected apps > Four Hours > View app details >
@@ -132,13 +132,13 @@ Code computes every verdict, deadline and hash. There is no model in the decisio
 
 ## Evidence
 
-![38 of 38 labelled cases, 6,561 oracle combinations, 166 unit tests, and live timings](docs/images/results.png)
+![38 of 38 labelled cases, 6,561 oracle combinations, 172 unit tests, and live timings](docs/images/results.png)
 
 | Check | Result | Reproduce |
 |---|---|---|
 | Legal-boundary corpus | 38/38: 17 major, 17 not major, 4 incomplete | `npm run eval` |
 | Independent truth-completion oracle | 6,561/6,561 three-valued combinations agree | `npm run eval:oracle` |
-| Unit tests: rules, clocks, ledger, access, graph, Confluence, recurrence | 166 passing | `npm test` |
+| Unit tests: rules, clocks, ledger, access, graph, Confluence, recurrence | 172 passing | `npm test` |
 | Decision core coverage (`src/core`), tests in random order | 91.2 % of lines, 84.2 % of branches; the classifier 100 % | `npm run coverage` |
 | Browser workflows, from signature to evidence export | 14 passing | `npm run test:browser` |
 | Type check | clean | `npm run typecheck` |
@@ -157,6 +157,9 @@ Production install on a Jira Service Management and Confluence site, 2 November 
 | Check recurring incidents | 2 incidents, same root cause, MAJOR together | 0.8 s |
 | Create collective incident | New JSM work item with the combined assessment | 4.0 s |
 | Publish current workpaper | Confluence page with headings and tables | 2.2 s |
+
+On 13 December 2026, a fresh production install on a second site loaded the demo bank in 11.6 s, with the panel open on
+each of the five incidents.
 
 ## Claims
 

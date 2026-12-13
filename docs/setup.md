@@ -15,7 +15,9 @@
    Hours**.
 2. Under **Load the demo bank**, choose the project and click **Load demo bank**. Five demo incidents are
    raised as JSM requests. Retrying resumes from the per-incident seed markers.
-3. Open a demo work item and choose **Four Hours** from its apps button for the panel, or continue in the desk.
+3. Open a demo work item: the Four Hours panel is open on it. Or continue in the desk. On your own incidents, press
+   **View app actions** under the title, then **Four Hours**; a Jira administrator can keep it on every one with
+   **Show for all work items** in the panel's menu.
 4. Inspect the critical-services gateway and six materiality groups. Expand a row to see each fact and its
    provenance.
 5. Under **Risk officers**, a Jira administrator can save the Atlassian account IDs of risk officers. Configured

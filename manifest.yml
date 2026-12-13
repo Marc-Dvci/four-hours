@@ -4,6 +4,10 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
+  rovo:
+    tag: fourhrs
+    description: Read DORA incident classifications, evidence and deadlines, and find recurring incidents.
+    keywords: [dora, incident-reporting, classification]
   compatibility:
     jira:
       required: true

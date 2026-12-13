@@ -37,6 +37,8 @@ import { accessiblePopulation } from "./forge/population";
 import { UnavailableIncident } from "./forge/access";
 import { syncServices, serviceEvidence } from "./forge/graph";
 import { publishWorkpaper, spaces } from "./forge/confluence";
+import { openPanel } from "./forge/panel";
+import { action } from "./forge/invocation";
 export { onConnectionChange } from "./forge/graph";
 
 const resolver = new Resolver();
@@ -140,8 +142,11 @@ resolver.define("loadDemo", async (req: Req) => {
   const info = (await p.json()) as {
     issueTypes: { id: string; name: string; subtask: boolean }[];
   };
+  // The same JSM template names the type "Incident" on some sites and "[System] Incident" on others.
   const type =
-    info.issueTypes.find((t) => !t.subtask && /^incident$/i.test(t.name)) ??
+    info.issueTypes.find(
+      (t) => !t.subtask && /^(\[system\] )?incident$/i.test(t.name),
+    ) ??
     info.issueTypes.find((t) => !t.subtask);
   if (!type) throw new Error("Project needs an incident or task issue type");
   const serverInfo = await api
@@ -224,6 +229,7 @@ resolver.define("loadDemo", async (req: Req) => {
       };
       key = (body.issueKey ?? body.key)!;
       await kvs.set(marker, key);
+      await openPanel(key);
     }
     if (!(await store.read(key))) {
       const incident = structuredClone(demo);
@@ -423,6 +429,7 @@ resolver.define("createCollective", async (req: Req) => {
   );
   await store.save(created.key, data, 0);
   await kvs.set(marker, created.key);
+  await openPanel(created.key);
   return view(created.key, req.context);
 });
 resolver.define("report", async (req: Req) =>
@@ -501,18 +508,17 @@ resolver.define("refreshJiraObservations", async (req: Req) => {
 });
 export const handler = resolver.getDefinitions();
 
-export async function incidentEvidence(
-  payload: { issueKey: string },
-  context: RequestContext,
-) {
-  const result = await view(issueKey.parse(payload.issueKey), context);
-  return { ...result, fields: reportFields(result.data, "initial") };
-}
-export async function incidentRecurrence(
-  payload: { issueKey: string },
-  context: RequestContext,
-) {
-  const current = await load(issueKey.parse(payload.issueKey), context);
-  const candidates = await recurrenceCandidates(context);
-  return recurring(current.data.incident, candidates);
-}
+// Rovo actions and MCP tools.
+export const incidentEvidence = action(
+  async (payload: { issueKey: string }, context) => {
+    const result = await view(issueKey.parse(payload.issueKey), context);
+    return { ...result, fields: reportFields(result.data, "initial") };
+  },
+);
+export const incidentRecurrence = action(
+  async (payload: { issueKey: string }, context) => {
+    const current = await load(issueKey.parse(payload.issueKey), context);
+    const candidates = await recurrenceCandidates(context);
+    return recurring(current.data.incident, candidates);
+  },
+);
