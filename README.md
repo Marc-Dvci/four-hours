@@ -7,7 +7,8 @@
 [![CI](https://github.com/Marc-Dvci/four-hours/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-Dvci/four-hours/actions/workflows/ci.yml) ![Unit tests](https://img.shields.io/badge/unit_tests-166_passing-136b52) ![Cases](https://img.shields.io/badge/labelled_cases-38%2F38-136b52) ![Oracle](https://img.shields.io/badge/oracle-6%2C561%2F6%2C561-136b52) ![Coverage](https://img.shields.io/badge/decision_core_coverage-91%25_lines-136b52) ![Licence](https://img.shields.io/badge/licence-MIT-101c30) ![Forge](https://img.shields.io/badge/Atlassian-Forge-0052CC)
 
 **Four Hours decides whether an ICT incident is major under DORA, from sourced evidence, inside the Jira Service
-Management incident, and starts the four-hour reporting clock when the bank's ICT risk officer signs.**
+Management incident, and starts the four-hour reporting clock from the classification time the bank's ICT risk
+officer records and signs.**
 
 I tested change-management controls in IT audits at a bank's technology practice. Every review asked the same
 three questions: which evidence supported the decision, who made it, and when?
@@ -24,11 +25,11 @@ three questions: which evidence supported the decision, who made it, and when?
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | [`manifest.yml`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/manifest.yml) (issue panel, global page, two admin pages, KVS custom entity, Teamwork Graph connector), [`src/index.ts`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/index.ts) resolvers, [`src/forge/`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/forge) (access, Confluence, graph, storage), [live run](#run-live) |
-| Design | [See it work](#see-it-work), [the incident desk](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/src/frontend/main.tsx) |
+| Technological implementation | [`manifest.yml`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.3/manifest.yml) (issue panel, global page, two admin pages, KVS custom entity, Teamwork Graph connector), [`src/index.ts`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.3/src/index.ts) resolvers, [`src/forge/`](https://github.com/Marc-Dvci/four-hours/blob/v1.0.3/src/forge) (access, Confluence, graph, storage), [live run](#run-live) |
+| Design | [See it work](#see-it-work), [the incident desk](https://github.com/Marc-Dvci/four-hours/blob/v1.0.3/src/frontend/main.tsx) |
 | Potential impact | [The problem](#the-problem): the T2 outage of 27 February 2025 and 3,383 major ICT incidents reported in 2025 |
 | Innovation | [How it works](#how-it-works): unknowns kept visible, signed evidence versions, cross-service six-month recurrence, critical-service evidence from Teamwork Graph |
-| Presentation | [Evidence](#evidence), [claims](#claims), [rule sources](https://github.com/Marc-Dvci/four-hours/blob/v1.0.2/docs/SOURCES.md) |
+| Presentation | [Evidence](#evidence), [claims](#claims), [rule sources](https://github.com/Marc-Dvci/four-hours/blob/v1.0.3/docs/SOURCES.md) |
 
 ## See it work
 
